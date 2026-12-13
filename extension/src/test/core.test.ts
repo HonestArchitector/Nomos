@@ -523,7 +523,7 @@ test("${node} is the Node.js that runs the extension, switched to Node mode", as
   const storage = temporaryFolder();
   const config = launchConfig({ language: "toy", command: ["${node}", "${bundle}/script.js"], files: ["**/*.toy"] }, bundle, storage);
   assert.deepEqual(config.command, [process.execPath, `${bundle}/script.js`]);
-  assert.deepEqual(config.env, { ELECTRON_RUN_AS_NODE: "1" });
+  assert.deepEqual(config.env, { ELECTRON_RUN_AS_NODE: "1", NODE_OPTIONS: "--max-old-space-size=4096" });
   const run = await analyze(config, temporaryFolder(), implicitWorkspace(config));
   assert.equal(run.language, "toy");
   // A command without ${node} gets no such variable.
