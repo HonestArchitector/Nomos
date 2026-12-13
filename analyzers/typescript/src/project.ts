@@ -13,6 +13,54 @@ export const extensions: Record<string, string[]> = {
 /** Folders that hold dependencies or build output rather than sources (D-055). */
 const skippedFolders = new Set(["node_modules", "bower_components", "dist", "out", "build", "coverage", "vendor", "third_party", "third-party", "externals", "submodules"]);
 
+const MaxSourceFileBytes = 1_500_000;
+const MinifyProbeBytes = 16_384;
+const MinifyMaxLineLength = 2_000;
+const MinifyMinBytesForAvg = 4_096;
+const MinifyMaxAvgLineLength = 300;
+const skippedAssetName = /\.(?:min|bundle|chunk)\.[cm]?js$/i;
+
+/** Detects minified or oversized single-line bundle assets by reading at most the first 16 KB. */
+export function isMinifiedOrOversized(fullPath: string): boolean {
+  let stat: fs.Stats;
+  try {
+    stat = fs.statSync(fullPath);
+  } catch {
+    return false;
+  }
+  if (stat.size > MaxSourceFileBytes) return true;
+  if (stat.size === 0) return false;
+  const toRead = Math.min(stat.size, MinifyProbeBytes);
+  const buf = Buffer.allocUnsafe(toRead);
+  let fd: number | undefined;
+  try {
+    fd = fs.openSync(fullPath, "r");
+    const bytes = fs.readSync(fd, buf, 0, toRead, 0);
+    const sample = buf.subarray(0, bytes).toString("utf8");
+    const lines = sample.split(/\r?\n/);
+    let nonEmpty = 0;
+    let totalChars = 0;
+    for (const line of lines) {
+      if (line.length > MinifyMaxLineLength) return true;
+      const trimmedLen = line.trim().length;
+      if (trimmedLen > 0) {
+        nonEmpty++;
+        totalChars += trimmedLen;
+      }
+    }
+    if (stat.size >= MinifyMinBytesForAvg && nonEmpty > 0 && totalChars / nonEmpty > MinifyMaxAvgLineLength) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try { fs.closeSync(fd); } catch { /* ignore */ }
+    }
+  }
+}
+
 /** A source range; the file is relative to the root with forward slashes, lines and columns from 1, end exclusive. */
 export interface Place { file: string; startLine: number; startColumn: number; endLine: number; endColumn: number }
 
@@ -242,18 +290,31 @@ export class Project {
   discover(include: string[], exclude: string[]): DiscoveredProject {
     const own = new Set(extensions[this.language]);
     const found: string[] = [];
+    const skippedMinified: string[] = [];
     const walk = (dir: string) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => ordinal(a.name, b.name))) {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) {
           if (!skippedFolders.has(entry.name) && !entry.name.startsWith(".")) walk(full);
-        } else if (entry.isFile() && own.has(path.extname(entry.name)) && !/\.d\.[cm]?ts$/.test(entry.name) && !/\.min\.js$/.test(entry.name)) {
+        } else if (entry.isFile() && own.has(path.extname(entry.name)) && !/\.d\.[cm]?ts$/.test(entry.name) && !skippedAssetName.test(entry.name)) {
           const rel = this.relative(full);
-          if ((include.length === 0 || anyGlob(include, rel)) && !anyGlob(exclude, rel)) found.push(full);
+          if ((include.length === 0 || anyGlob(include, rel)) && !anyGlob(exclude, rel)) {
+            if (isMinifiedOrOversized(full)) skippedMinified.push(rel);
+            else found.push(full);
+          }
         }
       }
     };
     walk(this.root);
+    if (skippedMinified.length > 0 && !this.notes.some((n) => n.code === "minified-skipped")) {
+      const sample = skippedMinified.slice(0, 3).join(", ");
+      const more = skippedMinified.length > 3 ? ` (+${skippedMinified.length - 3})` : "";
+      this.notes.push({
+        level: "info",
+        code: "minified-skipped",
+        message: `Skipped ${skippedMinified.length} minified or oversized bundle file(s): ${sample}${more}.`,
+      });
+    }
 
     const nearest = new Map<string, string>();
     const configOf = (dir: string): string => {

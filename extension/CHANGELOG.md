@@ -1,6 +1,14 @@
 # Changelog
 
-The language packs (`nomos-csharp`, `nomos-go`, `nomos-typescript`, `nomos-python`, `nomos-java`, `nomos-kotlin`, `nomos-ruby`) are updated together with the core in `0.4.0` to include unified built-in third-party folder exclusions.
+The language packs (`nomos-csharp`, `nomos-go`, `nomos-typescript`, `nomos-python`, `nomos-java`, `nomos-kotlin`, `nomos-ruby`) are compatible with the core across patch releases; `0.4.1` updates the core and `nomos-typescript` while all other `0.4.0` language packs continue to work without reinstallation.
+
+## 0.4.1
+
+- **Skip minified / single-line JS & TS bundle assets (`nomos-typescript`)**:
+  - Automatically skips `*.min.[cm]?js`, `*.bundle.[cm]?js`, `*.chunk.[cm]?js`, and minified or oversized (> 1.5 MB, > 2,000-character lines, or > 300-character average line length) bundle assets before loading the TypeScript compiler, reporting a single `info` diagnostic (`minified-skipped`). Prevents V8 out-of-memory crashes and noisy findings on compiled front-end assets.
+- **Higher V8 heap limit & clear OOM diagnostics (`nomos` core)**:
+  - Launches Node-based analyzers with `NODE_OPTIONS=--max-old-space-size=4096` (preserving any user-configured heap limit) to avoid exit code `134` on large workspaces.
+  - Exit code `134` now reports an actionable message explaining out-of-memory and suggesting `nomos.exclude`.
 
 ## 0.4.0
 

@@ -39,7 +39,12 @@ export class AnalyzerError extends Error {}
 
 function codeMeaning(code: number | null, t: Translate): string {
   if (code === null) return t("stopped or timed out");
-  const meanings: Record<number, string> = { 1: t("unexpected analyzer error"), 2: t("usage error"), 3: t("the input is not usable") };
+  const meanings: Record<number, string> = {
+    1: t("unexpected analyzer error"),
+    2: t("usage error"),
+    3: t("the input is not usable"),
+    134: t("out of memory — try excluding generated or minified folders via nomos.exclude"),
+  };
   return meanings[code] ?? t("unknown exit code");
 }
 
@@ -75,9 +80,15 @@ function run(config: AnalyzerConfig, folder: string, args: string[], signal: Abo
       reject(new AnalyzerError(t("{0}: cannot start \"{1}\": the working directory {2} does not exist", config.language, command, cwd)));
       return;
     }
+    const mergedEnv: NodeJS.ProcessEnv = { ...process.env, ...config.env };
+    if (process.env.NODE_OPTIONS && config.env?.NODE_OPTIONS) {
+      mergedEnv.NODE_OPTIONS = process.env.NODE_OPTIONS.includes("--max-old-space-size")
+        ? process.env.NODE_OPTIONS
+        : `${process.env.NODE_OPTIONS} ${config.env.NODE_OPTIONS}`;
+    }
     const child = spawn(command, [...fixed, ...args], {
       cwd,
-      env: { ...process.env, ...config.env },
+      env: mergedEnv,
       signal,
     });
     // Not the timeout option of spawn: its timer outlives a command that cannot start and keeps the process alive.

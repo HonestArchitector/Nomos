@@ -58,6 +58,17 @@ test("a folder without files of the language is an empty analysis, not an error"
   assert.ok(facts.diagnostics.some((d: any) => d.code === "no-files"));
 });
 
+test("minified single-line asset files and *.bundle.js are skipped with an info diagnostic", () => {
+  const minified = "function a(x){return x+1}" + "var y=a(1);".repeat(250);
+  const { facts } = run({
+    "src/app.js": "export function run() { return 42; }\n",
+    "assets/index-D8xK.js": minified,
+    "public/vendor.bundle.js": "export const v = 1;\n",
+  }, "javascript");
+  assert.deepEqual(facts.modules.map((m: any) => m.id), ["src/app"]);
+  assert.ok(facts.diagnostics.some((d: any) => d.code === "minified-skipped"));
+});
+
 test("an import used only as a type is erased; a cycle closed only by types is no cycle", () => {
   const { facts } = run({
     "a.ts": "import { B } from \"./b\";\nexport class A {\n  b?: B;\n  make() { return new B(); }\n}\n",

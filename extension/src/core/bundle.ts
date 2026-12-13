@@ -293,6 +293,12 @@ export function launchConfig(analyzer: BundledAnalyzer, ownBundle: string, stora
   // A package does not always keep the executable bit of a bundled program.
   if (process.platform !== "win32" && analyzer.command[0].startsWith("${bundle}") && fs.existsSync(command[0])) fs.chmodSync(command[0], 0o755);
   // The executable of VS Code is Electron; this variable makes it behave as plain Node. Node itself ignores it.
+  // Raise the V8 heap limit to 4 GB so large workspaces do not hit exit code 134 (OOM).
   const usesNode = analyzer.command.some((part) => part.includes("${node}"));
-  return { language: analyzer.language, command, cwd: storage, ...(usesNode ? { env: { ELECTRON_RUN_AS_NODE: "1" } } : {}) };
+  return {
+    language: analyzer.language,
+    command,
+    cwd: storage,
+    ...(usesNode ? { env: { ELECTRON_RUN_AS_NODE: "1", NODE_OPTIONS: "--max-old-space-size=4096" } } : {}),
+  };
 }

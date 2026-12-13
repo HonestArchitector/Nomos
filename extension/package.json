@@ -2,7 +2,7 @@
   "name": "nomos",
   "displayName": "Nomos",
   "description": "%description%",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publisher": "honestarchitector",
   "repository": {
     "type": "git",

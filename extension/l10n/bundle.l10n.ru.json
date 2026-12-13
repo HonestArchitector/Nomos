@@ -659,5 +659,6 @@
   "Add exclude pattern": "Добавить шаблон исключения",
   "Enter a glob (e.g. libs/**) or exact module name to exclude": "Введите glob (например, libs/**) или точное имя модуля для исключения",
   "Re-analyze workspace": "Перезапустить анализ",
-  "Exclusion updated. Re-analyze the workspace to include files that were skipped during the previous run.": "Исключение обновлено. Перезапустите анализ, чтобы включить файлы, пропущенные при прошлом запуске."
+  "Exclusion updated. Re-analyze the workspace to include files that were skipped during the previous run.": "Исключение обновлено. Перезапустите анализ, чтобы включить файлы, пропущенные при прошлом запуске.",
+  "out of memory — try excluding generated or minified folders via nomos.exclude": "не хватило памяти — попробуйте исключить сгенерированные или минифицированные папки через nomos.exclude"
 }
