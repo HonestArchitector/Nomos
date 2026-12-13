@@ -4,7 +4,7 @@
 
 Nomos analyzes your workspace with native tools for each language and gives you a clear map of your codebase: an interactive **Inspector** side panel, **Architecture View** by default (Layered, Onion/Clean, Hexagonal, MVC/MVVM, Microkernel, Pipes & Filters with violation detection and a one-click toolbar switcher to Dependency Graph or DSM matrix), **Type Architecture** (colored zones by role or by file, with `← Modules` breadcrumb navigation and zero multi-edges), UML class diagrams, built-in **Score dashboards** (Overview + Graph analytics with direct jump to problem code), active paradigms per module (including **concurrency**), an optional first-run **Quick Tour**, and heuristic findings (`CON001–CON006`, `ARCH001`, design, algorithms, clean code, security) with confidence, explanations, and Quick Fixes. Everything runs 100% locally — no AI or API keys required (AI buttons stay hidden automatically when no AI agent is connected), and when you do use an AI coding agent, Nomos feeds it compact architectural context via one-click **AI context**, VS Code Chat (`@nomos-*`), or the embedded **MCP server**.
 
-![Architecture View (Onion / Clean) in Nomos](https://raw.githubusercontent.com/NackBard/Nomos/main/docs/images/architecture-view.png)
+![Nomos interactive demo](https://raw.githubusercontent.com/NackBard/Nomos/main/docs/animation.gif)
 
 ## Quick start
 
@@ -32,8 +32,8 @@ No configuration is needed: without a `nomos.json`, every installed analyzer run
 
 <table>
 <tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/NackBard/Nomos/main/docs/images/architecture-view.png" alt="Architecture View (Onion / Clean) in Nomos"><br><sub>Architecture View: Onion / Clean layers and direction deviations</sub></td>
 <td width="50%"><img src="https://raw.githubusercontent.com/NackBard/Nomos/main/docs/images/type-architecture.png" alt="Type Architecture View with colored zones in Nomos"><br><sub>Type Architecture: colored role zones with zero multi-edge spaghetti</sub></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/NackBard/Nomos/main/docs/images/graph-modules.png" alt="Clean Dependency Graph of modules in Nomos"><br><sub>Directed module graph with clean Display menu and single-edge links</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="https://raw.githubusercontent.com/NackBard/Nomos/main/docs/images/dsm-matrix.png" alt="Dependency Structure Matrix (DSM) in Nomos"><br><sub>Dependency Structure Matrix (DSM) for large projects</sub></td>

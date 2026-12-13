@@ -8,7 +8,7 @@ Dependencies, metrics, algorithmic complexity, paradigms, concurrency (`CON001â€
 
 Every result is a heuristic. Each finding states how confident it is and why it was raised. Nomos gives statistics for a developer (or an AI coding agent via MCP / copied context) to read: there are no acceptance thresholds, no pass/fail grades and no exit codes that depend on the number of findings.
 
-![Architecture View (Onion / Clean) drawn by Nomos](docs/images/architecture-view.png)
+![Nomos interactive demo](docs/animation.gif)
 
 ## VS Code extensions
 
@@ -19,8 +19,8 @@ Every result is a heuristic. Each finding states how confident it is and why it 
 
 <table>
 <tr>
+<td width="50%"><img src="docs/images/architecture-view.png" alt="Architecture View (Onion / Clean) in Nomos"><br><sub>Architecture View: Onion / Clean layers and direction deviations</sub></td>
 <td width="50%"><img src="docs/images/type-architecture.png" alt="Type Architecture View with colored zones in Nomos"><br><sub>Type Architecture: colored role zones with zero multi-edge spaghetti</sub></td>
-<td width="50%"><img src="docs/images/graph-modules.png" alt="Directed layered dependency graph drawn by Nomos"><br><sub>Directed module graph with clean Display menu and single-edge links</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/dsm-matrix.png" alt="Dependency Structure Matrix (DSM) in Nomos"><br><sub>Dependency Structure Matrix (DSM) for large projects</sub></td>

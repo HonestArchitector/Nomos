@@ -8,7 +8,7 @@
 
 Все выводы — эвристики. У каждой находки есть уровень уверенности и объяснение, почему она появилась. Nomos показывает статистику для анализа разработчиком (или ИИ-агентом через MCP и кнопку «Контекст для ИИ»): порогов приёмки, оценок и кодов возврата от числа находок нет.
 
-![Вид архитектуры (Onion / Clean), построенный Nomos](docs/images/architecture-view.png)
+![Интерактивное демо Nomos](docs/animation.gif)
 
 ## Расширения VS Code
 
@@ -19,8 +19,8 @@
 
 <table>
 <tr>
+<td width="50%"><img src="docs/images/architecture-view.png" alt="Вид архитектуры (Onion / Clean) в Nomos"><br><sub>Вид архитектуры: слои Onion / Clean и отклонения направлений</sub></td>
 <td width="50%"><img src="docs/images/type-architecture.png" alt="Архитектура типов с цветными зонами в Nomos"><br><sub>Архитектура типов: цветные зоны по ролям без мультисвязей и спагетти</sub></td>
-<td width="50%"><img src="docs/images/graph-modules.png" alt="Направленный граф модулей в Nomos"><br><sub>Направленный граф модулей с чистым меню «Отображение» и едиными связями</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/dsm-matrix.png" alt="Матрица зависимостей DSM в Nomos"><br><sub>Матрица зависимостей (DSM) для больших проектов</sub></td>
