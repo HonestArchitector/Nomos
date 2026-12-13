@@ -55,6 +55,41 @@ Each analyzer comes in its own language pack, so you install only what your proj
 | **Nomos: Kotlin** | Kotlin | Java 17 or newer |
 | **Nomos: Ruby** | Ruby | Ruby 3.3 or newer |
 
+## Embedded MCP Server
+
+Nomos ships a zero-dependency **MCP server** (stdio, JSON-RPC 2.0, MCP `2025-06-18`) that exposes your last analysis to AI coding agents without sending source code anywhere on its own.
+
+### Option 1 — Inside VS Code (automatic, zero config)
+
+1. Open a **trusted** workspace and run **Nomos: Analyze Workspace**.
+2. Nomos automatically registers its MCP server via VS Code's `mcpServerDefinitionProviders` (`nomos.mcp`).
+3. Open **VS Code Chat** in **Agent** mode (or run **Command Palette → `MCP: List Servers`** to verify `Nomos` is listed) and enable the `nomos_*` tools — or mention `@nomos-review`, `@nomos-perf`, `@nomos-arch` directly in chat.
+
+### Option 2 — External MCP clients (Claude Code, Cursor, Windsurf, Claude Desktop, Codex)
+
+Point your client to the bundled `out/mcp/server.js` inside the installed extension folder (`~/.vscode/extensions/honestarchitector.nomos-<version>/out/mcp/server.js`) and a snapshot folder (default `.nomos`, produced by `nomos-ci`):
+
+```json
+{
+  "mcpServers": {
+    "nomos": {
+      "command": "node",
+      "args": [
+        "/path/to/honestarchitector.nomos-<version>/out/mcp/server.js",
+        "--snapshot", ".nomos",
+        "--root", ".",
+        "--locale", "en"
+      ]
+    }
+  }
+}
+```
+
+**Available capabilities:**
+- **12 tools:** `nomos_overview`, `nomos_score`, `nomos_findings`, `nomos_functions`, `nomos_types`, `nomos_dependencies`, `nomos_cycles`, `nomos_hotspots`, `nomos_paradigms`, `nomos_changes`, `nomos_diff`, `nomos_source`
+- **3 prompts:** `review`, `performance`, `architecture`
+- **5 resources:** `nomos://overview`, `nomos://score`, `nomos://findings`, `nomos://cycles`, `nomos://diff`
+
 ## Settings
 
 The gear on the side bar (**Nomos: Settings**) controls `nomos.codeLens` (`notable` / `all` / `off`), how findings look in the editor (`nomos.diagnostics`, `nomos.diagnostics.includeInfo`), `nomos.graph.viewMode` (`architecture` by default, or `graph` / `dsm` / `auto`), `nomos.architecture.pattern` & `nomos.architecture.layerRules`, `nomos.exclude` / `nomos.respectGitignore` / `nomos.excludeGitSubmodules`, `nomos.ai.uiButtons` (`auto` / `always` / `never`), `nomos.analyzeOnSave`, workspace practices, **Manage Exclusions**, and reopening the **Quick Tour**.

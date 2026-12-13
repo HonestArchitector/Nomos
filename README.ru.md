@@ -86,6 +86,42 @@ npm run all
 
 Подробнее о harness и его командах — [conformance/README.ru.md](conformance/README.ru.md).
 
+## Встроенный MCP-сервер
+
+В Nomos встроен **MCP-сервер** без внешних зависимостей (stdio, JSON-RPC 2.0, MCP `2025-06-18`), который отдаёт метрики, граф зависимостей, циклы, потери Score и находки последнего анализа любому MCP-совместимому ИИ-агенту.
+
+### Внутри VS Code (автоматически)
+
+1. Откройте **доверенную** рабочую область и выполните **Nomos: Анализ рабочей области**.
+2. Nomos сам регистрирует MCP-сервер через `mcpServerDefinitionProviders` (`nomos.mcp`).
+3. Проверьте в **Палитре команд → `MCP: List Servers`** и включите инструменты `nomos_*` в **VS Code Chat (Agent mode)** — либо обращайтесь напрямую к `@nomos-review`, `@nomos-perf`, `@nomos-arch`.
+
+### Внешние MCP-клиенты (Claude Code, Cursor, Windsurf, Claude Desktop, Codex)
+
+Укажите бандл `out/mcp/server.js` из папки установленного расширения (`~/.vscode/extensions/honestarchitector.nomos-<version>/out/mcp/server.js`) и папку снапшота (`.nomos`, которую создаёт `nomos-ci`):
+
+```json
+{
+  "mcpServers": {
+    "nomos": {
+      "command": "node",
+      "args": [
+        "/path/to/honestarchitector.nomos-<version>/out/mcp/server.js",
+        "--snapshot", ".nomos",
+        "--root", ".",
+        "--locale", "ru"
+      ]
+    }
+  }
+}
+```
+
+Аргументы CLI: `--snapshot <папка>` (по умолчанию `.nomos`), `--root <папка>` (по умолчанию родитель `--snapshot`), `--locale en|ru`.
+
+- **12 инструментов:** `nomos_overview`, `nomos_score`, `nomos_findings`, `nomos_functions`, `nomos_types`, `nomos_dependencies`, `nomos_cycles`, `nomos_hotspots`, `nomos_paradigms`, `nomos_changes`, `nomos_diff`, `nomos_source`
+- **3 промпта:** `review`, `performance`, `architecture`
+- **5 ресурсов:** `nomos://overview`, `nomos://score`, `nomos://findings`, `nomos://cycles`, `nomos://diff`
+
 ## GitHub Action и CI (`nomos-ci`)
 
 Комментарий с архитектурной дельтой в pull request (дельта Score, новые/исчезнувшие циклы модулей, новые узлы с высоким охватом правок и новые находки высокой уверенности — без блокирующих вердиктов):

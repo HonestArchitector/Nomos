@@ -88,6 +88,42 @@ npm run all
 
 More on the harness and its commands is in [conformance/README.md](conformance/README.md).
 
+## Embedded MCP Server
+
+Nomos includes a zero-dependency **MCP server** (stdio, JSON-RPC 2.0, MCP `2025-06-18`) that feeds structured metrics, dependency graphs, cycles, Score losses, and findings from the last analysis to any MCP-compatible AI agent.
+
+### Inside VS Code (automatic)
+
+1. Open a **trusted** workspace and run **Nomos: Analyze Workspace**.
+2. Nomos automatically registers itself through VS Code's `mcpServerDefinitionProviders` (`nomos.mcp`).
+3. Verify in **Command Palette → `MCP: List Servers`**, then enable `nomos_*` tools in **VS Code Chat (Agent mode)** — or use `@nomos-review`, `@nomos-perf`, `@nomos-arch` directly.
+
+### External MCP clients (Claude Code, Cursor, Windsurf, Claude Desktop, Codex)
+
+Run the bundled `out/mcp/server.js` from the installed extension directory (`~/.vscode/extensions/honestarchitector.nomos-<version>/out/mcp/server.js`) against a snapshot directory (`.nomos`, created by `nomos-ci`, or an extension snapshot folder):
+
+```json
+{
+  "mcpServers": {
+    "nomos": {
+      "command": "node",
+      "args": [
+        "/path/to/honestarchitector.nomos-<version>/out/mcp/server.js",
+        "--snapshot", ".nomos",
+        "--root", ".",
+        "--locale", "en"
+      ]
+    }
+  }
+}
+```
+
+CLI options: `--snapshot <folder>` (default `.nomos`), `--root <folder>` (default: parent of `--snapshot`), `--locale en|ru`.
+
+- **12 tools:** `nomos_overview`, `nomos_score`, `nomos_findings`, `nomos_functions`, `nomos_types`, `nomos_dependencies`, `nomos_cycles`, `nomos_hotspots`, `nomos_paradigms`, `nomos_changes`, `nomos_diff`, `nomos_source`
+- **3 prompts:** `review`, `performance`, `architecture`
+- **5 resources:** `nomos://overview`, `nomos://score`, `nomos://findings`, `nomos://cycles`, `nomos://diff`
+
 ## GitHub Action & CI (`nomos-ci`)
 
 Add architectural delta comments to pull requests (Score delta, new/gone module cycles, new blast-radius hubs, new high-confidence findings — no blocking verdicts):
