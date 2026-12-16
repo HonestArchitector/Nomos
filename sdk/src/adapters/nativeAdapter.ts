@@ -42,7 +42,7 @@ const DEFAULT_IGNORED_DIRS = new Set([
   "bin", "obj", "vendor", ".venv", "venv", "__pycache__", ".idea", ".vscode", "packages",
 ]);
 
-const DEFAULT_REPO = "NackBard/Nomos";
+const DEFAULT_REPO = "HonestArchitector/Nomos";
 
 function resolvePackageRoot(): string {
   const here = path.dirname(fileURLToPath(import.meta.url));

@@ -6,7 +6,7 @@
   "description": "Platform-independent Nomos static architecture SDK and CLI for exporting nomos-facts.schema.json (1.0.0) and publishing service snapshots to Nomos Atlas.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/NackBard/Nomos.git",
+    "url": "https://github.com/HonestArchitector/Nomos.git",
     "directory": "sdk"
   },
   "keywords": [

@@ -128,7 +128,7 @@ console.log(links.architectureUrl);
 ### GitLab CI (Docker)
 ```yaml
 atlas-publish:
-  image: ghcr.io/nackbard/nomos-sdk:latest
+  image: ghcr.io/honestarchitector/nomos-sdk:latest
   script:
     - nomos publish --atlas-url "$ATLAS_URL" --token "$ATLAS_TOKEN" --service svc:orders --version "$CI_COMMIT_SHORT_SHA" --download-packs
 ```
