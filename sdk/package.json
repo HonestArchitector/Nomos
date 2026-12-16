@@ -1,0 +1,52 @@
+{
+  "name": "@nomos/sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Platform-independent Nomos static architecture SDK and CLI for exporting nomos-facts.schema.json (1.0.0) and publishing service snapshots to Nomos Atlas.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NackBard/Nomos.git",
+    "directory": "sdk"
+  },
+  "keywords": [
+    "nomos",
+    "nomos-atlas",
+    "architecture",
+    "static-analysis",
+    "sdk",
+    "cli",
+    "microservices"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "nomos": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist/**",
+    "contracts/*.schema.json",
+    "packs.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "nomos": "node src/cli/index.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "typescript": "5.9.2"
+  }
+}

@@ -80,6 +80,7 @@
 - [D-074](decisions/D-074.md) Автономный CLI (`nomos-ci`) и GitHub Action для PR (этап 28)
 - [D-075](decisions/D-075.md) Анализ конкурентности, парадигма `concurrency` и правила `CON001–CON006` (этапы 30–31)
 - [D-076](decisions/D-076.md) Архитектурный вид, распознавание 6 паттернов и умное дублирование отклонений в Problems, Score и ИИ (этап 33)
+- [D-078](decisions/D-078.md) Платформонезависимая библиотека `@nomos/sdk` + CLI `nomos` для интеграции с Nomos Atlas
 
 ## Отложено
 
