@@ -21,6 +21,7 @@ nomos-report/
 
 # AI assistant context and local agent settings: kept on the developer's machine only
 .claude/
+docs/business/
 .mcp.json
 GEMINI.md
 .cursor/

@@ -38,7 +38,7 @@ Nomos ships in three parts (D-056, D-062):
 
 The shared `contracts/` (data formats), `spec/` (formulas, rules, paradigms) and `conformance/` (reference cases every analyzer passes) are one law for all languages.
 
-Next to them is `ci/` (`nomos-ci` for pipelines).
+Next to them are `ci/` (`nomos-ci` for pipelines) and `sdk/` (platform-independent `@nomos/sdk` library and `nomos` CLI for exporting `nomos-facts.schema.json` and publishing to Nomos Atlas).
 
 ### Documentation
 
@@ -46,6 +46,8 @@ Each of these documents has a Russian copy next to it (`.ru.md`). The working do
 
 | | |
 |---|---|
+| [User & deployment guide (RU)](docs/USER_AND_DEPLOY_GUIDE.md) | quick start in IDE, `@nomos/sdk`, CI/CD, Nomos Atlas integration, and Air-Gapped setup |
+| [QA test scenarios (RU)](docs/TEST_SCENARIOS.md) | reproducible acceptance test cases and release checklist |
 | [Architecture](docs/ARCHITECTURE.md) | how the core, the analyzers and the contracts fit together |
 | [Adding a language](docs/EXTENDING.md) | a new analyzer from the manifest to the pack |
 | [Rule catalog](docs/ANALYZERS.md) | every rule and practice, generated from `spec/` |
