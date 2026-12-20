@@ -1,4 +1,12 @@
-# Nomos
+# Nomos *(Архив — проект переехал в Iris)*
+
+> [!IMPORTANT]
+> **Nomos переехал и развивается дальше под новым именем — [Iris (All In Eye)](https://github.com/HonestArchitector/Iris).**
+> Этот репозиторий архивирован и больше не обновляется, но существующие релизы `v0.4.1` остаются доступны для текущих пользователей.
+>
+> - **Новый репозиторий:** [HonestArchitector/Iris](https://github.com/HonestArchitector/Iris)
+> - **Новое расширение VS Code:** `honestarchitector.iris` (и языковые пакеты `iris-*`)
+> - **Платформа карты распределённых систем:** [All In Eye (AINE)](https://github.com/HonestArchitector/All-In-Eye)
 
 [English](README.md) · **Русский**
 

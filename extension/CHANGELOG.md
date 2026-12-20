@@ -1,6 +1,11 @@
 # Changelog
 
-The language packs (`nomos-csharp`, `nomos-go`, `nomos-typescript`, `nomos-python`, `nomos-java`, `nomos-kotlin`, `nomos-ruby`) are compatible with the core across patch releases; `0.4.1` updates the core and `nomos-typescript` while all other `0.4.0` language packs continue to work without reinstallation.
+The language packs (`nomos-csharp`, `nomos-go`, `nomos-typescript`, `nomos-python`, `nomos-java`, `nomos-kotlin`, `nomos-ruby`) are compatible with the core across patch releases.
+
+## 0.4.2
+
+- **Deprecation notice:** **Nomos** has moved to a clean-slate repository and extension — **[Iris (All In Eye)](https://github.com/HonestArchitector/Iris)** (`honestarchitector.iris`, starting at `v0.1.0`).
+- Existing `0.4.x` language packs continue to work with `0.4.2`, while all new development happens in **Iris**.
 
 ## 0.4.1
 

@@ -1,4 +1,12 @@
-# Nomos
+# Nomos *(Archived — Moved to Iris)*
+
+> [!IMPORTANT]
+> **Nomos has evolved into [Iris (All In Eye)](https://github.com/HonestArchitector/Iris).**
+> This repository is archived and no longer actively maintained. Existing `v0.4.1` releases remain available for current users.
+>
+> - **New repository:** [HonestArchitector/Iris](https://github.com/HonestArchitector/Iris)
+> - **New VS Code extension:** `honestarchitector.iris` (with `iris-*` language packs)
+> - **Companion distributed topology platform:** [All In Eye (AINE)](https://github.com/HonestArchitector/All-In-Eye)
 
 **English** · [Русский](README.ru.md)
 

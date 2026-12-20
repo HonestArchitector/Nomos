@@ -1,12 +1,12 @@
 {
   "name": "nomos",
-  "displayName": "Nomos",
+  "displayName": "Nomos (Deprecated — moved to Iris)",
   "description": "%description%",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "publisher": "honestarchitector",
   "repository": {
     "type": "git",
-    "url": "https://github.com/NackBard/Nomos.git"
+    "url": "https://github.com/HonestArchitector/Nomos.git"
   },
   "private": true,
   "license": "MIT",

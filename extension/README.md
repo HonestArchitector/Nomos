@@ -1,4 +1,7 @@
-# Nomos
+# Nomos *(Deprecated — Moved to Iris)*
+
+> **Nomos has moved to [Iris (All In Eye)](https://github.com/HonestArchitector/Iris) (`honestarchitector.iris`).**
+> This extension (`honestarchitector.nomos`) is deprecated and no longer receives feature updates. Existing installations continue to work; for the new Blueprint Dark / Daylight Light UI, Structural Metrics, Zero-SDK CLI (`iris`), and All In Eye (AINE) integration, please install **Iris (All In Eye)** (`honestarchitector.iris`) and its `iris-*` language packs.
 
 **Architectural X-ray & structural context for VS Code and AI agents: Architecture View by default (6 patterns), colored Type Architecture zones, clean dependency graphs & DSM matrix without multi-edges, UML class diagrams, concurrency analysis, built-in Score dashboards, Quick Tour, and an embedded MCP server — 100% local, without verdicts.**
 
